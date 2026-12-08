@@ -23,7 +23,7 @@ cleaning:
   remove_empty: true
   remove_duplicates: true
   strip_whitespace: true
-  min_output_length: 20
+  min_output_length: 80
 
 
 # ==========================================

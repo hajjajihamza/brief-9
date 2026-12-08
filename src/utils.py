@@ -60,3 +60,4 @@ def get_project_path(relative_path: str | Path) -> Path:
     """Resolve a path relative to the project root."""
 
     return PROJECT_ROOT / relative_path
+    
