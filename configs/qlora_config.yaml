@@ -1,0 +1,125 @@
+# ==========================================
+# 01. Base model
+# ==========================================
+
+base_model_name: "Qwen/Qwen2.5-3B-Instruct"
+
+model:
+  trust_remote_code: false
+  max_seq_length: 512
+
+
+# ==========================================
+# 02. Quantization (QLoRA)
+# ==========================================
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_use_double_quant: true
+
+
+# ==========================================
+# 03. LoRA configuration
+# ==========================================
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+
+# ==========================================
+# 04. Training configuration
+# ==========================================
+
+training:
+  seed: 42
+
+  num_train_epochs: 3
+
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+
+  lr_scheduler_type: "cosine"
+  optim: "paged_adamw_8bit"
+
+  max_grad_norm: 1.0
+
+  bf16: true
+  fp16: false
+
+  gradient_checkpointing: true
+  packing: false
+
+  logging_steps: 10
+
+  eval_strategy: "steps"
+  eval_steps: 100
+
+  save_strategy: "steps"
+  save_steps: 100
+  save_total_limit: 2
+
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+
+  report_to: "none"
+
+
+# ==========================================
+# 05. Smoke test
+# ==========================================
+
+smoke_test:
+  max_train_samples: 128
+  max_eval_samples: 32
+  max_steps: 10
+
+
+# ==========================================
+# 06. Generation
+# ==========================================
+
+generation:
+  max_new_tokens: 256
+  do_sample: false
+  num_beams: 1
+
+
+# ==========================================
+# 07. Model export
+# ==========================================
+
+export:
+  dtype: "bfloat16"
+  safe_serialization: true
+
+
+# ==========================================
+# 08. Output paths
+# ==========================================
+
+paths:
+  checkpoints: "outputs/checkpoints"
+  adapters: "outputs/adapters"
+  logs: "outputs/logs"
+  merged_model: "outputs/merged_model"
