@@ -34,7 +34,7 @@ split:
   seed: 42
   train_size: 0.85
   validation_size: 0.10
-  test_size: 0.5
+  test_size: 0.05
 
 
 # ==========================================
