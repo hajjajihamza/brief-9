@@ -2,10 +2,12 @@
 name = "brief-9"
 version = "0.1.0"
 requires-python = ">=3.12"
+
 dependencies = [
     "accelerate>=1.16.0",
     "bitsandbytes>=0.50.2",
     "datasets>=5.2.0",
+    "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
@@ -13,7 +15,8 @@ dependencies = [
     "pyyaml>=6.0.4",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
-    "torch>=2.15.0",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
     "transformers>=5.27.0",
     "trl>=1.19.0",
 ]
@@ -23,3 +26,12 @@ dev = [
     "ipykernel>=7.4.0",
     "jupyterlab>=4.6.6",
 ]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
