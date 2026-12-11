@@ -11,7 +11,7 @@ qlora_config = load_qlora_config()
 
 
 def load_model_and_tokenizer(use_lora=False):
-    model_name = qlora_config["model_name"]
+    model_name = qlora_config["base_model_name"]
 
     compute_dtype = (
         torch.bfloat16

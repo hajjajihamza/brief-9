@@ -1,11 +1,12 @@
 
 from pathlib import Path
 import yaml
+import argparse
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from peft import PeftModel
 from src.utils import load_dataset_config, load_qlora_config
-from src.model import load_model_and_tokenizer
+from src.model.loader import load_model_and_tokenizer
 
 
 dataset_config = load_dataset_config()
