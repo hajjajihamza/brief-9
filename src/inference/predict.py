@@ -7,7 +7,12 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from peft import PeftModel
 from src.utils import load_dataset_config, load_qlora_config
 from src.model.loader import load_model_and_tokenizer
+from functools import lru_cache
+import torch
+from transformers import AutoTokenizer
 
+from src.utils import load_dataset_config, load_qlora_config, get_project_path
+from src.model.loader import load_model_and_tokenizer, load_model
 
 dataset_config = load_dataset_config()
 qlora_config = load_qlora_config()
@@ -56,11 +61,28 @@ def generate_response(messages, model, tokenizer, max_input_tokens=2048):
     
     return response.strip()
 
-def get_model(use_lora=False):
-    return load_model_and_tokenizer(use_lora=use_lora)
+@lru_cache(maxsize=1)
+def load_inference_model():
 
-def predict(prompt, use_lora=False):
-    model, tokenizer = get_model(use_lora)
+    # Récupérer le chemin de l'adaptateur
+    config = load_qlora_config()
+    adapter_path = config["paths"]["adapters_dir"]
+
+    # Charger le modèle et le tokenizer sauvegardé
+    model = load_model(adapter_path=adapter_path)
+
+    tokenizer = AutoTokenizer.from_pretrained(
+        str(get_project_path(adapter_path))
+    )
+
+    return model, tokenizer
+
+@lru_cache(maxsize=2)
+def get_model():
+    return load_model_and_tokenizer()
+
+def predict(prompt):
+    model, tokenizer = get_model()
     system_prompt = dataset_config["system_prompt"]
     generation_config = qlora_config["generation"]
 
