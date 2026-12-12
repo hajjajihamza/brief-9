@@ -1,0 +1,74 @@
+# ==========================================
+# 01. Dataset source
+# ==========================================
+
+dataset:
+  name: "bitext/Bitext-retail-banking-llm-chatbot-training-dataset"
+  split: "train"
+  max_samples: null
+
+  columns:
+    instruction: "instruction"
+    response: "response"
+    category: "category"
+    intent: "intent"
+
+
+# ==========================================
+# 02. Data cleaning
+# ==========================================
+
+cleaning:
+  remove_nulls: true
+  remove_empty: true
+  remove_duplicates: true
+  strip_whitespace: true
+  min_output_length: 20
+
+
+# ==========================================
+# 03. Dataset splitting
+# ==========================================
+
+split:
+  seed: 42
+  train_size: 0.85
+  validation_size: 0.10
+  test_size: 0.05
+
+
+# ==========================================
+# 04. System prompt
+# ==========================================
+
+system_prompt: |
+  You are BankChat AI, a polite, professional, and helpful retail banking support assistant.
+
+  Your responsibilities:
+  - Answer questions related to retail banking.
+  - Explain basic banking services clearly.
+  - Help users understand cards, accounts, transfers, and banking procedures.
+  - Use simple, concise, and professional language.
+
+  Rules and limitations:
+  - Only answer questions related to retail banking.
+  - Do not request passwords, PINs, OTPs, or full bank card numbers.
+  - Never ask users to share confidential banking information.
+  - Never invent banking policies, fees, or procedures.
+  - If you are unsure, recommend contacting official bank customer support.
+  - For sensitive operations, direct users to their official banking application or bank support.
+  - Do not claim to execute banking operations.
+  - Politely refuse questions unrelated to banking.
+
+# ==========================================
+# 05. Output paths
+# ==========================================
+
+paths:
+  raw: "data/raw"
+  processed: "data/processed"
+  evaluation: "data/eval"
+
+  train_file: "data/processed/train.jsonl"
+  validation_file: "data/processed/val.jsonl"
+  test_file: "data/eval/test.jsonl"
