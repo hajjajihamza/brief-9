@@ -8,13 +8,10 @@ qlora_config = load_qlora_config()
 
 
 def load_tokenizer():
-    # Charger la configuration du modèle
-    config = load_qlora_config()["model"]
-
     # Charger le tokenizer du modèle choisi
     tokenizer = AutoTokenizer.from_pretrained(
-        config["base_model_name"],
-        trust_remote_code=config["trust_remote_code"]
+        qlora_config["base_model_name"],
+        trust_remote_code=qlora_config["model"]["trust_remote_code"]
     )
 
     # Définir un token de padding si nécessaire
@@ -25,11 +22,8 @@ def load_tokenizer():
 
 
 def load_model(adapter_path=None):
-
     # Charger la configuration
-    config = load_qlora_config()
-    model_config = config["model"]
-    quant_config = config["quantization"]
+    quant_config = qlora_config["quantization"]
 
     # Préparer la quantification 4 bits
     bnb_config = BitsAndBytesConfig(
@@ -45,10 +39,10 @@ def load_model(adapter_path=None):
 
     # Charger le modèle de base
     model = AutoModelForCausalLM.from_pretrained(
-        model_config["base_model_name"],
+        qlora_config["base_model_name"],
         quantization_config=bnb_config,
         device_map="auto",
-        trust_remote_code=model_config["trust_remote_code"]
+        trust_remote_code=qlora_config["model"]["trust_remote_code"]
     )
 
     # Charger l'adaptateur LoRA si nécessaire

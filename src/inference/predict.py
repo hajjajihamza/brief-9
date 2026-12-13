@@ -1,12 +1,4 @@
-
-from pathlib import Path
-import yaml
 import argparse
-import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
-from peft import PeftModel
-from src.utils import load_dataset_config, load_qlora_config
-from src.model.loader import load_model_and_tokenizer
 from functools import lru_cache
 import torch
 from transformers import AutoTokenizer
@@ -65,8 +57,7 @@ def generate_response(messages, model, tokenizer, max_input_tokens=2048):
 def load_inference_model():
 
     # Récupérer le chemin de l'adaptateur
-    config = load_qlora_config()
-    adapter_path = config["paths"]["adapters_dir"]
+    adapter_path = qlora_config["paths"]["adapters"]
 
     # Charger le modèle et le tokenizer sauvegardé
     model = load_model(adapter_path=adapter_path)
@@ -101,7 +92,6 @@ def predict(prompt):
         messages=messages,
         model=model,
         tokenizer=tokenizer,
-        max_new_tokens=generation_config["max_new_tokens"],
         max_input_tokens=generation_config["max_input_tokens"]
     )
     return response
@@ -126,11 +116,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     result = predict(
-        prompt=args.prompt,
-        use_lora=args.lora
+        prompt=args.prompt
     )
-    result = predict("How to retreive  my card")
-
 
     print("\nbankChat:")
     print(result)
