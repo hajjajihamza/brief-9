@@ -17,9 +17,6 @@ data/raw/*
 data/processed/*
 data/eval/*
 
-# Model outputs
-outputs/*
-
 # Hugging Face cache
 .cache/
 

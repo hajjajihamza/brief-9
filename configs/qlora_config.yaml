@@ -124,3 +124,6 @@ paths:
   adapters: "outputs/adapters"
   logs: "outputs/logs"
   merged_model: "outputs/merged_model"
+
+merge:
+  dtype: "bfloat16"
